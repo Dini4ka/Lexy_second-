@@ -1,0 +1,75 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бесплатный разбор вашей ситуации — Лекси</title>
+  <link rel="icon" href="{% static 'img/logo_scales.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="page-analyze">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header header--solid">
+    <div class="container header__inner">
+      <a class="logo" href="/">
+        <span class="logo__icon"><img src="{% static 'img/logo_scales.png' %}" alt=""></span>
+        <span class="logo__text">Лекси<small>юридическая фирма</small></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        {% for item in nav %}<a class="nav__link" href="/">{{ item }}</a>{% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="analyze-page">
+    <div class="analyze-page__inner">
+      <p class="hero__badge"><span></span>Бесплатно · без регистрации · меньше минуты</p>
+      <h1 class="analyze-page__title gold-text">Расскажите, что случилось</h1>
+      <p class="analyze-page__lead">Своими словами, как другу. Нейросеть разберёт ситуацию,
+        определит область права, оценит риски и подскажет первые шаги.</p>
+
+      <form class="analyze-form" action="{% url 'analyze' %}" method="post">
+        {% csrf_token %}
+        <label class="visually-hidden" for="a-problem">Что у вас случилось?</label>
+        <textarea id="a-problem" name="description" rows="7" required autofocus
+          placeholder="Например: заказал кухню, внёс предоплату 200 000 ₽, срок прошёл два месяца назад — мебель не привезли и на звонки не отвечают."></textarea>
+        <p class="analyze-form__hint">Чем больше деталей — сроки, суммы, что уже предпринимали — тем точнее разбор. Но можно и в двух словах.</p>
+
+        <p class="chips__label" id="cat-label">Область права <span>— по желанию</span></p>
+        <div class="chips" role="group" aria-labelledby="cat-label">
+          <button type="button" class="chip is-active" data-cat="">Не знаю</button>
+          {% for d in directions %}<button type="button" class="chip" data-cat="{{ d }}">{{ d }}</button>{% endfor %}
+        </div>
+        <input type="hidden" name="category" value="">
+
+        <button class="btn-start btn-start--wide js-analyze-submit" type="submit">Разобрать мою ситуацию&nbsp;→</button>
+        <p class="analyze-form__hint analyze-form__hint--center">Это не юридическая консультация. Не указывайте ФИО, телефоны и другие персональные данные.</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.querySelector('.analyze-form');
+      var hidden = form.querySelector('input[name="category"]');
+      form.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          form.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          hidden.value = chip.getAttribute('data-cat');
+        });
+      });
+      form.addEventListener('submit', function () {
+        if (!form.checkValidity()) return;
+        var btn = form.querySelector('.js-analyze-submit');
+        btn.disabled = true;
+        btn.textContent = 'Анализирую вашу ситуацию…';
+      });
+    })();
+  </script>
+</body>
+</html>

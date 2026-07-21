@@ -1,0 +1,164 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекси — юридическая фирма</title>
+  <link rel="icon" href="{% static 'img/logo_scales.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <img class="hero__femida" src="{% static 'img/femida.png' %}" alt="Статуя Фемиды">
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="/">
+          <span class="logo__icon"><img src="{% static 'img/logo_scales.png' %}" alt=""></span>
+          <span class="logo__text">Лекси<small>юридическая фирма</small></span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+          {% for item in nav %}<a class="nav__link" href="#">{{ item }}</a>{% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <div class="container hero__content" id="main">
+      <p class="hero__badge"><span></span>Бесплатно · без регистрации · меньше минуты</p>
+      <h1 class="hero__title gold-text">Ваши права под надежной&nbsp;защитой</h1>
+      <p class="hero__lead">Расскажите, что случилось — своими словами, как другу.
+        Нейросеть сама разберёт ситуацию, определит область права, оценит риски
+        и подскажет первые шаги.</p>
+
+      <form class="analyze-form analyze-form--hero" action="{% url 'analyze' %}" method="post">
+        {% csrf_token %}
+        <label class="visually-hidden" for="hero-problem">Что у вас случилось?</label>
+        <textarea id="hero-problem" name="description" rows="4" required
+          placeholder="Например: заказал кухню, внёс предоплату 200 000 ₽, срок прошёл два месяца назад — мебель не привезли и на звонки не отвечают."></textarea>
+        <div class="analyze-form__footer">
+          <p class="analyze-form__hint">Чем больше деталей — тем точнее разбор. Не указывайте ФИО и телефоны.</p>
+          <button class="btn-start js-analyze-submit" type="submit">Разобрать мою ситуацию&nbsp;→</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════ ЦИФРЫ ══════════ -->
+  <section class="stats">
+    <div class="container stats__row">
+      {% for s in stats %}
+      <div class="stat">
+        <div class="stat__value">{{ s.value }}</div>
+        <img class="stat__ornament" src="{% static 'img/laurel_crop.png' %}" alt="">
+        <div class="stat__label">{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ══════════ УСЛУГИ ══════════ -->
+  <section class="services">
+    <div class="container">
+      <div class="section-tag"><span class="section-tag__line"></span>наши услуги</div>
+      <h2 class="services__title gold-text">Области<br>правовой практики</h2>
+      <div class="services__grid">
+        {% for card in services %}
+        <article class="card">
+          <img class="card__img" src="{% static card.image %}" alt="{{ card.title }}">
+          <div class="card__shade"></div>
+          <div class="card__body">
+            <h3 class="card__title">{{ card.title }}</h3>
+            <p class="card__text">{{ card.text }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ КАК ЭТО РАБОТАЕТ ══════════ -->
+  <section class="how">
+    <div class="ornament-divider"><span></span><img src="{% static 'img/branch_crop.png' %}" alt=""><span></span></div>
+    <div class="container">
+      <h2 class="how__title">Как это работает?</h2>
+      <div class="how__row">
+        {% for step in steps %}
+        <div class="step">
+          <div class="step__num">{{ step.num }}</div>
+          <div class="step__icon"><img src="{% static step.icon %}" alt=""></div>
+          <div class="step__title">{{ step.title }}</div>
+          <p class="step__text">{{ step.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="ornament-divider"><span></span><img src="{% static 'img/branch_crop.png' %}" alt=""><span></span></div>
+  </section>
+
+  <!-- ══════════ ФОРМА ══════════ -->
+  <section class="request" id="request">
+    <div class="container request__inner">
+      <div class="request__panel">
+        <h2 class="request__title">Нуждаетесь в юридической помощи?</h2>
+        <p class="request__lead">Опишите ситуацию своими словами — нейросеть разберёт её
+          бесплатно за минуту. Контакты не нужны: юрист подключается, только если
+          вы сами решите продолжить.</p>
+        <a class="btn-start btn-start--cta" href="#main">Разобрать мою ситуацию&nbsp;→</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ФУТЕР ══════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <span class="logo__icon"><img src="{% static 'img/logo_scales.png' %}" alt=""></span>
+          <span class="footer__name">Лекси</span>
+        </div>
+        <p class="footer__tagline gold-text">Прозрачная юридическая<br>платформа нового поколения</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        {% for item in nav %}<a href="#">{{ item }}</a>{% endfor %}
+      </nav>
+      <div class="footer__contacts">
+        <div class="footer__socials">
+          <a href="#" aria-label="Telegram"><img src="{% static 'img/ic_tg.png' %}" alt="Telegram"></a>
+          <a href="#" aria-label="ВКонтакте"><img src="{% static 'img/ic_vk.png' %}" alt="ВКонтакте"></a>
+          <a href="#" aria-label="Instagram"><img src="{% static 'img/ic_inst.png' %}" alt="Instagram"></a>
+        </div>
+        <p>+7 (495) 123-45-67</p>
+        <p>support@lexy.ru</p>
+        <p>Москва, ул. Большая Ордынка, 22</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.analyze-form').forEach(function (form) {
+        var hidden = form.querySelector('input[name="category"]');
+        form.querySelectorAll('.chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            form.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+            chip.classList.add('is-active');
+            if (hidden) hidden.value = chip.getAttribute('data-cat');
+          });
+        });
+        form.addEventListener('submit', function () {
+          if (!form.checkValidity()) return;
+          var btn = form.querySelector('.js-analyze-submit');
+          btn.disabled = true;
+          btn.textContent = 'Анализирую вашу ситуацию…';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

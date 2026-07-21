@@ -1,0 +1,64 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разбор вашей ситуации — Лекси</title>
+  <link rel="icon" href="{% static 'img/logo_scales.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="page-analyze">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header header--solid">
+    <div class="container header__inner">
+      <a class="logo" href="/">
+        <span class="logo__icon"><img src="{% static 'img/logo_scales.png' %}" alt=""></span>
+        <span class="logo__text">Лекси<small>юридическая фирма</small></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        {% for item in nav %}<a class="nav__link" href="/">{{ item }}</a>{% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="analyze-page">
+    <div class="analyze-page__inner analyze-page__inner--wide">
+      <p class="hero__badge"><span></span>Разбор готов</p>
+      <h1 class="analyze-page__title gold-text">Разбор вашей ситуации</h1>
+
+      <section class="result-block">
+        <h2 class="result-block__title">Как мы поняли вашу ситуацию</h2>
+        <p class="result-block__quote">«{{ result.summary }}»</p>
+      </section>
+
+      <section class="result-block">
+        <h2 class="result-block__title">Область права</h2>
+        <p class="result-block__category">{{ result.category }}</p>
+      </section>
+
+      <section class="result-block">
+        <h2 class="result-block__title">Оценка перспектив</h2>
+        <p>{{ result.risk }}</p>
+      </section>
+
+      <section class="result-block">
+        <h2 class="result-block__title">Первые шаги</h2>
+        <ol class="result-block__steps">
+          {% for step in result.steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+      </section>
+
+      <div class="result-actions">
+        <a class="btn-start" href="#">Продолжить с юристом&nbsp;→</a>
+        <a class="result-actions__back" href="{% url 'analyze' %}">Описать ситуацию заново</a>
+      </div>
+      <p class="analyze-form__hint analyze-form__hint--center">Это предварительный разбор, а не юридическая консультация.
+        Юрист подключится, только если вы сами решите продолжить.</p>
+    </div>
+  </main>
+</body>
+</html>

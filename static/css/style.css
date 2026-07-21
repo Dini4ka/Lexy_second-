@@ -1,0 +1,760 @@
+/* ─── База ───────────────────────────────────────────────── */
+/* Типографика: 2 гарнитуры — Zen Old Mincho (заголовки), Alice (текст).
+   Отступы: 4pt-сетка. Контрасты: WCAG AA (тёмный текст на золотых кнопках,
+   муted-тон осветлён до ≥4.5:1 на чёрном). */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0e0e0e;
+  --bg-deep: #0a0a0a;
+  --text: #bfbeba;        /* 10.3:1 на --bg */
+  --muted: #a3a29e;       /* 7.5:1 на --bg — подписи, описания */
+  --gold: #d3a329;        /* 8.4:1 на --bg (крупный текст/акценты) */
+  --gold-deep: #8f7023;
+  --ink-on-gold: #241a04; /* текст на золотых кнопках, ≥7:1 */
+  --gold-grad: linear-gradient(180deg, #d2a125 0%, #ddd4bb 43%, #8a6a19 100%);
+  --btn-grad: linear-gradient(100deg, #d2a229 0%, #dfdcd5 51%, #d2a229 100%);
+  --focus-ring: 2px solid #d3a329;
+}
+
+html { font-size: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Alice", serif;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.5;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+.container { max-width: 1680px; margin: 0 auto; padding: 0 40px; }
+
+/* Доступность: фокус, скип-линк, скрытые подписи */
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; transition: none; }
+
+.skip-link {
+  position: absolute;
+  left: 16px; top: -48px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  font-size: 1rem;
+  border-radius: 0 0 8px 8px;
+}
+.skip-link:focus { top: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gold-text {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ─── Шапка ──────────────────────────────────────────────── */
+.header {
+  position: relative;
+  z-index: 5;
+  background: rgba(217, 217, 217, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; }
+
+.logo__icon {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fdc127 0%, #d5ca8d 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo__icon img { width: 26px; height: 26px; }
+
+.logo__text {
+  font-family: "Zen Old Mincho", serif;
+  font-size: 1.625rem;
+  line-height: 1;
+  background: var(--gold-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo__text small {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.nav { display: flex; gap: 8px; }
+.nav__link {
+  font-family: "Alice", serif;
+  font-size: 1.125rem;
+  color: #fff;
+  padding: 12px 16px; /* высота ≥44px — touch target */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(14, 14, 14, 0.45);
+  transition: background 0.2s ease-out, border-color 0.2s ease-out;
+}
+.nav__link:hover { background: rgba(211, 163, 41, 0.25); border-color: var(--gold); }
+.nav__link:active { background: rgba(211, 163, 41, 0.4); }
+
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 2; /* статуя перекрывает золотую линию секции цифр */
+  height: 900px;
+  background:
+    url("../img/smoke.png") bottom center / cover no-repeat,
+    #000;
+}
+
+.hero__femida {
+  position: absolute;
+  right: 22%;
+  top: 130px;
+  height: 1090px; /* низ уходит за границу hero, как в макете */
+  width: auto;
+  z-index: 1;
+  filter: drop-shadow(0 0 60px rgba(255, 255, 255, 0.15));
+  pointer-events: none;
+  /* низ статуи растворяется в тёмном фоне — ноги не висят поверх цифр */
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 76%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 76%);
+}
+
+.hero__content { position: relative; z-index: 2; padding-top: 96px; max-width: 100%; }
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(211, 163, 41, 0.45);
+  background: rgba(211, 163, 41, 0.1);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.hero__badge span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero__title {
+  font-family: "Zen Old Mincho", serif;
+  font-size: clamp(2.25rem, 3.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  max-width: 700px;
+  margin-bottom: 32px; /* заголовок → абзац */
+}
+
+.hero__lead {
+  max-width: 640px; /* ~75 знаков в строке */
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* ─── Кнопки: единый стиль, 5 состояний ─────────────────── */
+.btn-consult,
+.btn-start {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  font-family: "Zen Old Mincho", serif;
+  color: var(--ink-on-gold);
+  background: var(--btn-grad);
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(210, 162, 41, 0.3);
+  transition: filter 0.2s ease-out, transform 0.15s ease-out, box-shadow 0.2s ease-out;
+}
+.btn-consult:hover,
+.btn-start:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 10px 34px rgba(210, 162, 41, 0.4); }
+.btn-consult:active,
+.btn-start:active { filter: brightness(0.93); transform: translateY(1px); box-shadow: 0 4px 16px rgba(210, 162, 41, 0.25); }
+
+.btn-consult {
+  margin-top: 56px;
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+.btn-start {
+  display: block;
+  margin-left: auto;
+  padding: 14px 52px; /* высота ≥48px */
+  font-size: 1.1875rem;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Форма анализа (нейро-разбор) ───────────────────────── */
+.analyze-form { width: 100%; }
+
+.analyze-form--hero {
+  max-width: 640px;
+  margin-top: 8px;
+}
+
+.analyze-form textarea {
+  width: 100%;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(191, 190, 186, 0.45);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: "Alice", serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  padding: 16px 20px;
+  resize: vertical;
+  outline: none;
+  backdrop-filter: blur(3px);
+  transition: border-color 0.2s ease-out;
+}
+.analyze-form textarea:hover { border-color: rgba(211, 163, 41, 0.6); }
+.analyze-form textarea:focus-visible {
+  border-color: var(--gold);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.analyze-form textarea::placeholder { color: #d9d9d9; opacity: 1; }
+
+.analyze-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.analyze-form__hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 360px;
+}
+.analyze-form__hint--center { text-align: center; max-width: none; margin-top: 16px; }
+
+.chips__label {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.chips__label span { color: #7c7b78; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  border: 1px solid rgba(191, 190, 186, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 10px 16px; /* высота ≥40px */
+  font-family: "Alice", serif;
+  font-size: 0.9375rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, background 0.2s ease-out, color 0.2s ease-out;
+}
+.chip:hover { border-color: var(--gold); color: #fff; }
+.chip.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink-on-gold);
+}
+
+.btn-start--wide { display: block; width: 100%; margin: 24px 0 0; }
+.btn-start--cta { display: inline-block; margin: 0; padding: 18px 40px; font-size: 1.25rem; }
+
+/* ─── Страницы /analyze/ ─────────────────────────────────── */
+.header--solid { background: #0a0a0a; border-bottom: 1px solid rgba(211, 163, 41, 0.25); }
+
+.page-analyze {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(211, 163, 41, 0.08), transparent 30%),
+    radial-gradient(circle at 75% 25%, rgba(211, 163, 41, 0.05), transparent 30%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+.analyze-page { padding: 64px 0 96px; }
+
+.analyze-page__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.analyze-page__inner--wide { max-width: 800px; }
+
+.analyze-page__title {
+  font-family: "Zen Old Mincho", serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.analyze-page__lead {
+  font-size: 1.125rem;
+  color: var(--muted);
+  margin-bottom: 40px;
+  max-width: 620px;
+}
+
+.analyze-page .analyze-form__hint { margin-top: 8px; margin-bottom: 32px; max-width: none; }
+
+.result-block {
+  border: 1px solid rgba(211, 163, 41, 0.25);
+  background: rgba(20, 20, 20, 0.7);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.result-block__title {
+  font-family: "Zen Old Mincho", serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.result-block__quote {
+  font-style: italic;
+  color: var(--text);
+}
+
+.result-block__category {
+  font-size: 1.375rem;
+  color: var(--text);
+}
+
+.result-block__steps {
+  padding-left: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 40px 0 8px;
+  flex-wrap: wrap;
+}
+.result-actions .btn-start { margin: 0; }
+.result-actions__back {
+  color: var(--gold);
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+.result-actions__back:hover { color: #e6be4a; }
+
+/* ─── Цифры ──────────────────────────────────────────────── */
+.stats {
+  position: relative;
+  background: var(--bg-deep);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #392b08 0%, #8f7023 53%, #392b08 100%) 1;
+  padding: 48px 0;
+}
+
+.stats__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: 16px 0 24px;
+}
+
+.stat__value {
+  font-family: "Zen Old Mincho", serif;
+  font-size: 3.75rem;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--gold); /* цифры доминируют */
+}
+
+.stat__ornament {
+  width: 250px;
+  margin: -8px auto 8px;
+}
+
+.stat__label {
+  font-family: "Zen Old Mincho", serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+/* ─── Услуги ─────────────────────────────────────────────── */
+.services { background: var(--bg); padding: 96px 0; }
+
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Alice", serif;
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--gold);
+}
+.section-tag__line { width: 24px; height: 2px; background: var(--gold); }
+
+.services__title {
+  font-family: "Zen Old Mincho", serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 16px 0 48px; /* тэг → заголовок → сетка */
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  height: 574px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.card__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) grayscale(0.25);
+  transition: transform 0.4s ease-out, filter 0.4s ease-out;
+}
+.card:hover .card__img { transform: scale(1.05); filter: brightness(0.9) grayscale(0); }
+
+.card__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14,14,14,0.25) 0%, rgba(14,14,14,0.05) 40%, rgba(14,14,14,0.94) 85%);
+}
+
+.card__body {
+  position: absolute;
+  left: 24px; right: 24px; bottom: 32px;
+  z-index: 2;
+}
+
+.card__title {
+  font-family: "Alice", serif;
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.card__text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ─── Как это работает ───────────────────────────────────── */
+.how { background: #000; padding: 40px 0; }
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+}
+.ornament-divider span {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(57,43,8,0.2) 0%, #8f7023 100%);
+}
+.ornament-divider span:last-child {
+  background: linear-gradient(270deg, rgba(57,43,8,0.2) 0%, #8f7023 100%);
+}
+.ornament-divider img {
+  width: 320px;
+  flex-shrink: 0;
+  margin: 0 12px;
+}
+
+.how__title {
+  text-align: center;
+  font-family: "Zen Old Mincho", serif;
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 48px 0;
+  background: linear-gradient(180deg, #cdbd97 0%, #907b49 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.how__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1500px;
+  margin: 0 auto 48px;
+}
+
+.step { flex: 1; text-align: center; max-width: 220px; margin: 0 auto; }
+
+.step__num {
+  font-family: "Alice", serif;
+  font-size: 1.625rem;
+  letter-spacing: 0.06em;
+}
+
+.step__icon {
+  width: 175px; height: 175px;
+  margin: 16px auto 8px;
+}
+.step__icon img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  filter: invert(0.82) sepia(0.45) saturate(1.8) hue-rotate(-12deg) brightness(1.05);
+  mix-blend-mode: screen;
+}
+
+.step__title { font-size: 1.5rem; letter-spacing: 0.02em; margin-bottom: 8px; }
+
+.step__text {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ─── Форма ──────────────────────────────────────────────── */
+.request {
+  position: relative;
+  min-height: 1040px;
+  background: url("../img/form_bg.png") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.request__inner {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.request__panel { width: 640px; max-width: 100%; }
+
+.request__title {
+  font-family: "Zen Old Mincho", serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin-bottom: 32px; /* заголовок → абзац */
+  background: linear-gradient(180deg, #d9c99f 0%, #9d854a 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.request__lead {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 40px;
+}
+
+.field { margin-bottom: 24px; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 56px;
+  background: rgba(30, 30, 30, 0.72);
+  border: 1px solid rgba(191, 190, 186, 0.45); /* ≥3:1 к фону */
+  border-radius: 10px;
+  color: var(--text);
+  font-family: "Alice", serif;
+  font-size: 1.125rem;
+  padding: 16px 20px;
+  outline: none;
+  backdrop-filter: blur(3px);
+  transition: border-color 0.2s ease-out, background 0.2s ease-out;
+}
+
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(211, 163, 41, 0.6); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  border-color: var(--gold);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.field--select select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("../img/arrow.png");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 22px;
+  cursor: pointer;
+}
+.field select:invalid { color: #d9d9d9; }
+.field select option { background: #1a1a1a; color: var(--text); }
+
+.field input::placeholder,
+.field textarea::placeholder { color: #d9d9d9; opacity: 1; }
+
+.field textarea { resize: vertical; min-height: 200px; }
+
+/* ─── Футер ──────────────────────────────────────────────── */
+.footer {
+  background: #000;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #392b08 0%, #8f7023 53%, #392b08 100%) 1;
+  padding: 56px 0 64px;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.footer__logo { display: flex; align-items: center; gap: 12px; }
+
+.footer__name {
+  font-family: "Zen Old Mincho", serif;
+  font-size: 1.625rem;
+  background: var(--gold-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer__tagline {
+  margin-top: 16px;
+  font-family: "Alice", serif;
+  font-size: 0.875rem; /* 14px, сплошное золото — контраст выше градиента */
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gold);
+}
+
+.footer__nav { display: flex; gap: 32px; padding-top: 12px; }
+.footer__nav a {
+  font-family: "Alice", serif;
+  font-size: 1.125rem;
+  color: var(--muted);
+  padding: 8px 0; /* высота цели */
+  transition: color 0.2s ease-out;
+}
+.footer__nav a:hover { color: var(--gold); }
+
+.footer__contacts { text-align: right; }
+.footer__contacts p {
+  font-family: "Alice", serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.footer__socials {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.footer__socials a {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; /* touch target */
+  border-radius: 8px;
+  transition: opacity 0.2s ease-out, background 0.2s ease-out;
+}
+.footer__socials img { width: 40px; height: 40px; opacity: 0.85; }
+.footer__socials a:hover { background: rgba(211, 163, 41, 0.15); }
+.footer__socials a:hover img { opacity: 1; }
+
+/* ─── Движение: уважаем reduced motion ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .card:hover .card__img { transform: none; }
+}
+
+/* ─── Адаптив ────────────────────────────────────────────── */
+@media (max-width: 1400px) {
+  .hero__femida { right: 4%; height: 950px; top: 180px; }
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .header__inner { flex-direction: column; height: auto; padding: 16px 0; gap: 16px; }
+  .nav { flex-wrap: wrap; justify-content: center; }
+  .hero { height: auto; padding-bottom: 96px; }
+  .hero__femida { position: static; height: auto; width: 70%; margin: 0 auto; }
+  .analyze-form__footer { flex-direction: column; align-items: stretch; }
+  .analyze-form__footer .btn-start { margin-left: 0; }
+  .hero__content { padding-top: 64px; }
+  .stats__row { flex-wrap: wrap; }
+  .stat { flex: 1 1 40%; }
+  .how__row { flex-wrap: wrap; }
+  .step { flex: 1 1 40%; max-width: none; }
+  .request__inner { justify-content: center; }
+  .footer__inner { flex-direction: column; align-items: center; text-align: center; }
+  .footer__contacts, .footer__socials { text-align: center; justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .services__grid { grid-template-columns: 1fr; }
+  .card { height: 460px; }
+  .services, .request__inner { padding-top: 48px; padding-bottom: 48px; }
+  .services { padding: 48px 0; }
+}
